@@ -1,0 +1,43 @@
+/**:
+  ros__parameters:
+    # I2C Configuration
+    # On Jetson Orin Nano Super, 40-pin header I2C1 (Pin 3 SDA, Pin 5 SCL) maps to Linux /dev/i2c-7
+    i2c_bus: 7
+    i2c_address: 0x48          # Default ADS1115 address with ADDR connected to GND
+    auto_detect_bus: true      # Automatically probes bus 7, 1 and others if not found
+    publish_rate_hz: 5.0       # Publishing rate in Hz
+    pga_voltage: 6.144         # Full scale range: 6.144V (safe for 5V analog gas sensors)
+
+    # Sensor to Channel Mapping
+    # A0 = MQ-135 (Air Quality)
+    # A1 = MQ-4   (Methane / CH4)
+    # A2 = MQ-9   (Flammable Gases / CO)
+    # A3 = Auxiliary
+    channel_air_quality: 0     # A0 -> MQ-135 Air Quality Sensor
+    channel_methane: 1         # A1 -> MQ-4 Methane (CH4) Sensor
+    channel_flammable: 2       # A2 -> MQ-9 Flammable Gas / CO Sensor
+    channel_aux: 3             # A3 -> Auxiliary channel
+
+    # Noise filter smoothing (Exponential Moving Average, 0.0=frozen, 1.0=unfiltered)
+    filter_alpha: 0.25
+
+    # A0: MQ-135 Air Quality Sensor Calibration (Target: /sensor/air_quality, AQI)
+    air_quality_clean_air_voltage: 0.485
+    air_quality_baseline_aqi: 32.0
+    air_quality_sensitivity: 150.0
+    air_quality_min_aqi: 0.0
+    air_quality_max_aqi: 500.0
+
+    # A1: MQ-4 Methane (CH4) Sensor Calibration (Target: /sensor/methane, PPM)
+    methane_clean_air_voltage: 0.460
+    methane_baseline_ppm: 42.0
+    methane_sensitivity: 800.0
+    methane_min_ppm: 0.0
+    methane_max_ppm: 5000.0
+
+    # A2: MQ-9 Flammable Gas (LPG/CO) Calibration (Target: /sensor/flammable, % LEL)
+    flammable_clean_air_voltage: 1.928
+    flammable_baseline_lel: 2.3
+    flammable_sensitivity: 15.0
+    flammable_min_lel: 0.0
+    flammable_max_lel: 100.0
