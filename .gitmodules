@@ -1,0 +1,6 @@
+[submodule "Bomba_Dashboard"]
+	path = Bomba_Dashboard
+	url = https://github.com/Shadowpasha/Bomba_Dashboard.git
+[submodule "diffusion_mobile_robot"]
+	path = diffusion_mobile_robot
+	url = https://github.com/Shadowpasha/diffusion_mobile_robot.git

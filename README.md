@@ -37,11 +37,11 @@ All packages are vendored directly into this repository so the entire robot stac
 - `depend/` — Shared dependencies including `serial_ros2` (vendored from `https://github.com/jinmenglei/serial_ros2` with local edits).
 - `ROS2-V5.0(humble)常用指令.txt` — Wheeltec ROS 2 Humble quick-reference command sheet.
 
-### Custom Application & AI Stacks
-- `Bomba_Dashboard/` — Next.js (`mrayap_dashboard`) web control & telemetry dashboard (vendored from `https://github.com/Shadowpasha/Bomba_Dashboard`), plus its nested `Bomba_Dashboard/ros2_ws/src/`:
+### Custom Application & AI Stacks (Git Submodules)
+- `Bomba_Dashboard/` — Git submodule (`https://github.com/Shadowpasha/Bomba_Dashboard.git`), Next.js (`mrayap_dashboard`) web control & telemetry dashboard plus its nested `Bomba_Dashboard/ros2_ws/src/`:
   - `mrayap_nav2/` — Integrated bringup (`mrayap_system.launch.py`) launching Wheeltec sensors, `rosbridge_websocket` (port `9090`), `slam_toolbox` / `amcl`, and `nav2_bringup`.
   - `ads1115_gas_sensor/` — ROS 2 publisher node (`ads1115_gas_publisher`) for the ADS1115 I2C gas sensor.
-- `diffusion_mobile_robot/` — Goal-conditioned diffusion trajectory planner (`MobileRobotNav-v0`, DDIM + ONNX) and `ros2/diffuser_nav` deployment package (vendored from `https://github.com/Shadowpasha/diffusion_mobile_robot`).
+- `diffusion_mobile_robot/` — Git submodule (`https://github.com/Shadowpasha/diffusion_mobile_robot.git`), goal-conditioned diffusion trajectory planner (`MobileRobotNav-v0`, DDIM + ONNX) and `ros2/diffuser_nav` deployment package.
 
 ### Setup & System Files
 - `setup/bash_aliases.sh` — Copy of `~/.bash_aliases` for ROS 2 and USB serial management.
@@ -50,6 +50,11 @@ All packages are vendored directly into this repository so the entire robot stac
 ---
 
 ## 3. Fresh Setup Process
+
+### 3.0 Clone with Submodules
+```bash
+git clone --recurse-submodules https://github.com/Shadowpasha/Cairo-Wheeltec.git ~/ros2_ws/src
+```
 
 ### 3.1 Shell Environment (`~/.bashrc`)
 Ensure the following environment setup is present in `~/.bashrc`:
